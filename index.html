@@ -203,6 +203,47 @@ nav .fab svg{stroke:#1a1300;width:28px;height:28px;margin:0;stroke-width:2.6}
 .runfoot{max-width:640px;width:100%;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px}
 .runfoot button{min-height:60px;font-size:18px;border-radius:18px;background:#1f2735;color:#f2f4f8}
 .runfoot button.gogo{background:linear-gradient(135deg,var(--st2),var(--st));color:#06301a;font-weight:700}
+#scan{position:fixed;inset:0;background:#000;z-index:30;display:none;flex-direction:column;color:#fff}
+#scan.on{display:flex}
+#scan .cam{position:relative;flex:1;overflow:hidden}
+#scan video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#scan .frame{position:absolute;left:50%;top:42%;width:min(78vw,360px);height:min(40vw,190px);transform:translate(-50%,-50%);border-radius:22px;box-shadow:0 0 0 100vmax rgba(0,0,0,.5);outline:3px solid #fff}
+#scan .laser{position:absolute;left:8%;right:8%;top:50%;height:2px;background:#ff3b30}
+#scan .sbar{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 14px;background:linear-gradient(rgba(0,0,0,.6),transparent)}
+#scan .sbar button{background:rgba(255,255,255,.18);color:#fff}
+#scan .msg{position:absolute;left:16px;right:16px;top:calc(42% + min(20vw,95px) + 18px);text-align:center;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+#scan form{background:#0d111a;padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;--ink:#f2f4f8;--sf2:#1f2735;--line:#283142}
+#scan form input{background:#1f2735;color:#f2f4f8;border-color:#283142}
+#scan form label{grid-column:1/-1;margin:0;color:#97a1b3;font-weight:500}
+#scan form .lk{grid-column:1/-1;background:none;color:#5ac8fa;min-height:40px;padding:0}
+.scanhero{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;background:linear-gradient(140deg,#1f2a3d,#0d111a);color:#fff;border-radius:22px;padding:18px;margin-bottom:12px}
+.scanhero .ico{width:56px;height:56px;border-radius:18px;background:#fff}
+.scanhero .ico svg{stroke:#121722;width:30px;height:30px}
+.scanhero b{font-size:19px;display:block}
+.scanhero p{margin:2px 0 0;color:#b8c1cf;font-size:14px}
+.scanhero button{grid-column:1/-1;background:#fff;color:#121722;min-height:52px;font-size:17px;font-weight:700;border-radius:16px}
+.ptop{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:10px}
+.ptop .ico{width:52px;height:52px;border-radius:16px}
+.ptop b{font-size:19px;line-height:1.2;display:block}
+.verdict{border-radius:16px;padding:12px 14px;margin:10px 0 12px;font-size:15px}
+.verdict.good{background:color-mix(in srgb,var(--st) 16%,transparent)}
+.verdict.mid{background:color-mix(in srgb,var(--kc) 16%,transparent)}
+.verdict.bad{background:color-mix(in srgb,var(--pr) 14%,transparent)}
+.ntab{width:100%;border-collapse:collapse;font-size:15px}
+.ntab td{padding:7px 0;border-bottom:1px solid var(--line)}
+.ntab td:last-child{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ntab tr:last-child td{border-bottom:0}
+.ptab{display:grid;gap:8px}
+.prow{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--sf);border-radius:18px;padding:12px;box-shadow:var(--sh),var(--sh2);border:2px solid transparent;width:100%;text-align:left;font-weight:400;min-height:0}
+.prow[aria-pressed=true]{border-color:var(--kc)}
+.prow .ico{width:40px;height:40px;border-radius:13px}
+.prow .ico svg{width:20px;height:20px}
+.prow b{display:block;font-size:17px}
+.prow small{color:var(--mut);font-size:13px}
+.prow .kc{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.prow .kc small{display:block;font-weight:500}
+.prow.na{opacity:.5}
+.uw{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center}
 @media(max-width:400px){.hero{grid-template-columns:minmax(0,1fr)}.rings{max-width:200px}.rem{text-align:center}.leg{max-width:280px;margin:12px auto 0;text-align:left}.exrow{grid-template-columns:96px minmax(0,1fr) auto}.water{grid-template-columns:72px minmax(0,1fr)}.water svg{width:72px;height:120px}}
 @media(prefers-reduced-motion:reduce){.wave{animation:none}}
 @media(prefers-reduced-motion:no-preference){.rings .v{transition:stroke-dasharray .8s cubic-bezier(.2,.8,.2,1)}.slot .bar i,.meter i{transition:width .5s ease}.open .sheet{animation:up .28s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(60px)}}}
@@ -212,6 +253,7 @@ nav .fab svg{stroke:#1a1300;width:28px;height:28px;margin:0;stroke-width:2.6}
 <main id="app"></main>
 <div id="sheetwrap"><div class="scrim" id="scrim"></div><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Détails"></div></div>
 <div id="run" role="dialog" aria-modal="true" aria-label="Séance guidée"></div>
+<div id="scan" role="dialog" aria-modal="true" aria-label="Scanner un produit"></div>
 <div id="toast" role="status"><span id="tmsg"></span><button id="tundo" type="button">Annuler</button></div>
 <nav aria-label="Sections">
 <button type="button" data-tab="jour"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></svg>Jour</button>
@@ -246,6 +288,7 @@ const IC={
  midi:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
  col:'<path d="M5 8h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3.5v2M12 3.5v2"/>',
  soir:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+ scan:'<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M17 8v8"/>',
  bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
  fire:'<path d="M12 22c4 0 7-2.8 7-6.8 0-4-3-6.2-4.4-9.7-.3-.8-1.3-.9-1.7-.2C11.4 8 11 9.5 9.5 9.5 8.6 9.5 8 8.8 7.8 8c-.2-.6-1-.7-1.3-.1A9.4 9.4 0 0 0 5 13.2C5 19.2 8 22 12 22z"/>'};
 const svgI=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
@@ -395,7 +438,7 @@ const foodRow=(id,slot)=>{const f=F[id];return `<li><span class="fi ico" style="
 function openSheet(html,label){$('#sheet').innerHTML=`<div class="grab"></div>`+html;$('#sheet').setAttribute('aria-label',label);document.body.classList.add('open');$('#sheet').scrollTop=0}
 function closeSheet(){document.body.classList.remove('open')}
 function openSlot(slot){const d=day(sel),mine=d.food.map((f,i)=>[f,i]).filter(([f])=>f[3]===slot),[k]=totals(d,slot);
- openSheet(`<div class="sh"><h2>${slotName(slot)}</h2><button class="sm" type="button" data-close>Fermer</button></div><p class="mut">${sel===dkey()?'Aujourd\'hui':fmtD(sel)} · ${k} kcal notées</p>
+ openSheet(`<div class="sh"><h2>${slotName(slot)}</h2><button class="sm" type="button" data-close>Fermer</button></div><p class="mut">${sel===dkey()?'Aujourd\'hui':fmtD(sel)} · ${k} kcal notées</p><button type="button" id="scanbtn" style="width:100%;min-height:50px;margin:4px 0 10px;display:flex;align-items:center;justify-content:center;gap:10px"><svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round">${IC.scan}</svg>Scanner un produit</button>
  ${mine.length?`<div class="card"><ul class="list">${mine.map(([f,i])=>`<li><span class="n">${esc(f[0])}<small>${f[2]} g de protéines</small></span><span class="num">${f[1]} kcal</span><button class="x" type="button" data-del="${i}" aria-label="Retirer ${esc(f[0])}">×</button></li>`).join('')}</ul></div>`:''}
  <h2 style="margin-top:14px">Repas tout prêts</h2>${MEALS.map((m,i)=>m[0]===slot?mealCard(i,slot):'').join('')}
  <details><summary>Ajouter un aliment seul</summary>${FOODS.map(([c,,l])=>`<p style="margin:14px 0 0;font-weight:700">${c}</p><ul class="list">${l.map(x=>foodRow(x[0],slot)).join('')}</ul>`).join('')}</details>`,slotName(slot))}
@@ -404,6 +447,87 @@ function openEx(id){const e=EX[id],r=(phase().list.find(x=>x[0]===id)||[])[1];
  <div class="card" style="background:var(--sf2)">${plate(e)}</div><h2 style="margin-top:6px">Comment faire</h2><ol class="steps">${e.tip.map(t=>`<li>${t}</li>`).join('')}</ol>
  <dl class="facts"><dt>Respiration</dt><dd>${e.breath}</dd><dt>Tempo</dt><dd>${e.tempo}</dd><dt>À éviter</dt><dd>${e.errors}</dd><dt>Adapter</dt><dd>${e.easy}</dd></dl><p class="mut" style="margin-top:14px">Sur le schéma : position de départ à gauche, d'arrivée à droite. Le trait gris est le bras ou la jambe du fond.</p>`,e.n)}
 $('#scrim').onclick=closeSheet;
+
+/* ---------- scanner de produits ---------- */
+// Portion fixe par repas : protéine = viser X g de protéines sans dépasser Y kcal ; autres = viser Z kcal.
+const ROLES={prot:['Protéine','prot'],fec:['Féculent','pain'],fruit:['Fruit ou légume','fruit'],extra:['À limiter','sand']};
+const TGT={prot:{pdj:[15,150],midi:[35,250],col:[20,200],soir:[30,220]},fec:{pdj:140,midi:270,col:0,soir:180},fruit:{pdj:80,midi:80,col:80,soir:80},extra:{pdj:0,midi:0,col:100,soir:0}};
+const prods=()=>S.profile.products||(S.profile.products={});
+const nOr0=v=>{const n=Number(v);return isFinite(n)&&n>=0?n:0};
+function guessRole(x){const k=x.kcal;if(!k)return 'extra';const ps=x.p*4/k,cs=x.c*4/k;if(ps>=.35)return 'prot';if(k<=90&&x.f<3)return 'fruit';if(cs>=.55&&x.s<=x.c*.4&&x.f<=12)return 'fec';return 'extra'}
+function unitOf(t){t=(t||'').toLowerCase();return /tranche|slice/.test(t)?'tranche':/\bpot/.test(t)?'pot':/galette|wrap|tortilla/.test(t)?'galette':/biscuit/.test(t)?'biscuit':/bouteille/.test(t)?'bouteille':'portion'}
+const plural=(u,n)=>n>1?u+'s':u;
+const fmtU=(x,q)=>q.units==null?q.g+' g':(q.units===.5?'½ '+x.un:String(q.units).replace('.',',')+' '+plural(x.un,q.units))+' ('+q.g+' g)';
+function portion(x,slot){if(x.kcal<5)return {g:0,units:null,kcal:0,p:0,free:1};let g;
+ if(x.role==='prot'){const [pt,cap]=TGT.prot[slot];g=Math.min(x.p>0?pt/(x.p/100):1e9,cap/(x.kcal/100))}
+ else{const t=TGT[x.role][slot];if(!t)return null;g=t/(x.kcal/100)}
+ let units=null;if(x.uw>0){units=Math.max(.5,Math.round(g/x.uw*2)/2);g=units*x.uw}else g=Math.max(5,Math.round(g/5)*5);
+ return {g:Math.round(g),units,kcal:Math.round(g*x.kcal/100),p:Math.round(g*x.p/100)}}
+function verdict(x){const d=x.kcal?x.p/x.kcal*100:0;
+ if(x.kcal<5)return ['good','Presque 0 kcal : à volonté.'];
+ if(x.role==='prot')return d>=15?['good','Excellent choix : beaucoup de protéines pour peu de calories.']:d>=9?['mid','Correct : protéiné, mais un peu gras. Respecte bien la portion.']:['bad','Peu de protéines pour beaucoup de calories : préfère un blanc de poulet, de dinde ou un jambon dégraissé.'];
+ if(x.role==='fec')return x.s<=8?['good','Bon féculent. Une seule portion par repas, jamais deux.']:['mid','Féculent assez sucré : garde-le pour le petit-déj.'];
+ if(x.role==='fruit')return ['good','Bon choix pour les fibres et le sucré, sans exploser les calories.'];
+ return ['bad','Produit gras ou sucré : 100 kcal maximum, en collation, pas tous les jours.']}
+let pcode=null,pslot=null;
+function openProduct(code){pcode=code;pslot=pslot||slotNow();const x=prods()[code];if(!x)return;const v=verdict(x),q=portion(x,pslot),pk=(x.qty||'').match(/(\d+(?:[.,]\d+)?)\s*(kg|g)\b/i);
+ const packG=pk?num(pk[1])*(pk[2].toLowerCase()==='kg'?1000:1):0,qm=portion(x,'midi');
+ openSheet(`<div class="sh"><h2>Ma portion</h2><button class="sm" type="button" data-close>Fermer</button></div>
+ <div class="ptop"><span class="ico" style="background:${GRAD[ROLES[x.role][1]]}">${svgI(ROLES[x.role][1])}</span><div><b>${esc(x.n)}</b><small class="mut">${esc(x.b||'')}${x.qty?' · '+esc(x.qty):''}</small></div></div>
+ <div class="seg" role="group" aria-label="Type de produit">${Object.entries(ROLES).map(([k,[nm]])=>`<button type="button" data-role="${k}" aria-pressed="${x.role===k}">${nm}</button>`).join('')}</div>
+ <div class="verdict ${v[0]}">${v[1]}</div>
+ <h2 style="margin-top:6px">Combien en manger <small>par repas</small></h2>
+ <div class="ptab">${SLOTS.map(([id,nm])=>{const qq=portion(x,id);return `<button type="button" class="prow ${qq?'':'na'}" data-pslot="${id}" aria-pressed="${pslot===id}" ${qq?'':'disabled'}><span class="ico" style="background:${GRAD[id]}">${svgI(id)}</span><span><b>${nm}</b><small>${qq?(qq.free?'à volonté':fmtU(x,qq)):'Pas à ce repas'}</small></span><span class="kc">${qq?qq.kcal+' kcal':''}<small>${qq&&!qq.free?qq.p+' g prot.':''}</small></span></button>`}).join('')}</div>
+ ${q?`<button type="button" class="pri" id="padd" style="width:100%;min-height:54px;margin-top:12px;font-size:17px">Ajouter au ${slotName(pslot).toLowerCase()}${q.free?'':' : '+fmtU(x,q)}</button>`:`<p class="mut" style="margin-top:12px">Ce produit ne convient pas pour ce repas. Choisis-en un autre.</p>`}
+ ${packG&&qm&&qm.g?`<p class="mut" style="margin-top:10px">Ce paquet de ${fr(packG)} g fait environ <b>${Math.floor(packG/qm.g)} portion${Math.floor(packG/qm.g)>1?'s':''} du midi</b>.</p>`:''}
+ <h2>Unité</h2><div class="card"><div class="uw"><span>1</span><select id="pun" aria-label="Unité" style="font:16px Lexend,sans-serif;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--sf2);color:var(--ink);padding:0 10px">${['tranche','pot','galette','biscuit','bouteille','portion'].map(u=>`<option ${u===x.un?'selected':''}>${u}</option>`).join('')}</select><span>=</span></div><div class="uw" style="margin-top:8px;grid-template-columns:minmax(0,1fr) auto"><input id="puw" inputmode="decimal" value="${x.uw||''}" placeholder="poids en g" aria-label="Poids d'une unité en grammes"><span>g</span></div><p class="mut" style="margin:8px 0 0">${x.uw?'Lu sur l\'emballage. Corrige si besoin : poids du paquet ÷ nombre de tranches.':'Poids inconnu : la portion est donnée en grammes. Pour l\'avoir en tranches, entre le poids du paquet divisé par le nombre de tranches.'}</p></div>
+ <h2>Valeurs pour 100 g</h2><div class="card"><table class="ntab"><tr><td>Énergie</td><td>${Math.round(x.kcal)} kcal</td></tr><tr><td>Protéines</td><td>${kg(x.p)} g</td></tr><tr><td>Glucides</td><td>${kg(x.c)} g</td></tr><tr><td>dont sucres</td><td>${kg(x.s)} g</td></tr><tr><td>Lipides</td><td>${kg(x.f)} g</td></tr></table></div>
+ <details><summary>Comment la portion est calculée</summary><ul><li><b>Protéine</b> : on vise 15 g de protéines au petit-déj, 35 g au midi, 20 g en collation et 30 g le soir, sans dépasser 150, 250, 200 et 220 kcal.</li><li><b>Féculent</b> : 140 kcal au petit-déj, 270 au midi, 180 le soir, rien en collation.</li><li><b>Fruit ou légume</b> : 80 kcal par repas.</li><li><b>À limiter</b> : 100 kcal maximum, seulement en collation.</li><li>On arrondit à la demi-tranche près. Un repas complet = une portion de protéine + une de féculent + un fruit, et il tient dans ton objectif de ${fr(S.profile.kcal)} kcal.</li></ul><p class="mut">Valeurs issues d'Open Food Facts, une base collaborative : compare avec l'étiquette en cas de doute.</p></details>
+ <button type="button" id="pdel" style="width:100%;margin-top:6px;background:none;color:var(--red)">Retirer de mes produits</button>`,'Produit : '+x.n)}
+function openManual(code,name){openSheet(`<div class="sh"><h2>Recopier l'étiquette</h2><button class="sm" type="button" data-close>Fermer</button></div><p class="mut">${code?'Produit absent de la base. ':''}Regarde le tableau « pour 100 g » au dos du paquet.</p>
+ <form id="mform" class="card"><input type="hidden" id="mcode" value="${esc(code||'')}"><label for="mn">Nom du produit</label><input id="mn" required value="${esc(name||'')}" placeholder="ex. Blanc de poulet Marque Repère">
+ <div class="g2" style="margin-top:10px"><div><label for="mk">kcal pour 100 g</label><input id="mk" inputmode="decimal" required></div><div><label for="mp">Protéines (g)</label><input id="mp" inputmode="decimal" required></div><div><label for="mc">Glucides (g)</label><input id="mc" inputmode="decimal" value="0"></div><div><label for="ms">dont sucres (g)</label><input id="ms" inputmode="decimal" value="0"></div><div><label for="mf">Lipides (g)</label><input id="mf" inputmode="decimal" value="0"></div><div><label for="mu">Poids d'une tranche (g)</label><input id="mu" inputmode="decimal" placeholder="facultatif"></div></div>
+ <button class="pri" type="submit" style="width:100%;min-height:50px;margin-top:12px">Calculer ma portion</button></form>`,'Recopier l\'étiquette')}
+let camStream=null,camLoop=null,zx=null,scanBusy=false;
+function loadZX(){return window.ZXingBrowser?Promise.resolve():new Promise((ok,ko)=>{const t=document.createElement('script');t.src='https://unpkg.com/@zxing/browser@0.1.5/umd/zxing-browser.min.js';t.onload=ok;t.onerror=ko;document.head.appendChild(t)})}
+function openScan(){closeSheet();scanBusy=false;const el=$('#scan');el.innerHTML=`<div class="cam"><video id="scanv" playsinline muted></video><div class="frame"><div class="laser"></div></div><div class="sbar"><b>Scanner un produit</b><button class="sm" type="button" data-scan="close">Fermer</button></div><p class="msg" id="scanmsg">${STANDALONE?'Vise le code-barres du paquet':'Le scanner marche dans l\'appli installée (lien GitHub). Ici, tape le code ou recopie l\'étiquette.'}</p></div>
+ <form id="codeform"><label for="code">Ou tape les chiffres sous le code-barres</label><input id="code" inputmode="numeric" pattern="[0-9]{8,14}" placeholder="ex. 3228857000166" autocomplete="off"><button class="pri" type="submit" style="background:#fff;color:#121722">Chercher</button><button type="button" class="lk" data-scan="manual">Recopier l'étiquette à la main</button></form>`;
+ el.classList.add('on');if(STANDALONE)startCam()}
+async function startCam(){const v=$('#scanv'),msg=t=>{const m=$('#scanmsg');if(m)m.textContent=t};
+ try{let det=null;if('BarcodeDetector' in window){try{const fm=await BarcodeDetector.getSupportedFormats();const f=['ean_13','ean_8','upc_a','upc_e'].filter(x=>fm.includes(x));if(f.length)det=new BarcodeDetector({formats:f})}catch(e){}}
+  if(det){camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});v.srcObject=camStream;await v.play();
+   const tick=async()=>{if(!camStream)return;try{const r=await det.detect(v);if(r[0])return onCode(r[0].rawValue)}catch(e){}camLoop=setTimeout(tick,200)};tick()}
+  else{msg('Chargement du scanner…');await loadZX();const rd=new ZXingBrowser.BrowserMultiFormatReader();zx=await rd.decodeFromConstraints({video:{facingMode:'environment'}},v,res=>{if(res)onCode(res.getText())});msg('Vise le code-barres du paquet')}
+ }catch(e){msg('Caméra indisponible : autorise l\'appareil photo dans les réglages, ou tape le code ci-dessous.')}}
+function stopCam(){clearTimeout(camLoop);if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}if(zx){try{zx.stop()}catch(e){}zx=null}}
+function closeScan(){stopCam();$('#scan').classList.remove('on');$('#scan').innerHTML=''}
+async function onCode(code){if(scanBusy)return;code=String(code).replace(/\D/g,'');if(!/^\d{8,14}$/.test(code)){toast('Code-barres invalide : 8 à 14 chiffres');return}
+ scanBusy=true;stopCam();try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}
+ if(prods()[code]){closeScan();pslot=slotNow();return openProduct(code)}
+ const m=$('#scanmsg');if(m)m.textContent='Recherche du produit…';
+ try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),9000);
+  const r=await fetch('https://world.openfoodfacts.org/api/v2/product/'+code+'.json?fields=product_name,product_name_fr,brands,quantity,serving_size,serving_quantity,nutriments',{signal:ctl.signal});clearTimeout(tm);
+  const d=await r.json(),pr=d&&d.status===1?d.product:null,n=pr&&pr.nutriments||{};
+  let kc=nOr0(n['energy-kcal_100g']);if(!kc&&n.energy_100g)kc=nOr0(n.energy_100g)/4.184;
+  const name=pr?String(pr.product_name_fr||pr.product_name||'').trim().slice(0,90):'';
+  closeScan();
+  if(!pr||!kc&&!n.proteins_100g)return openManual(code,name);
+  const sq=nOr0(pr.serving_quantity);
+  const x={n:name||'Produit '+code,b:String(pr.brands||'').split(',')[0].trim().slice(0,40),qty:String(pr.quantity||'').slice(0,40),kcal:kc,p:nOr0(n.proteins_100g),c:nOr0(n.carbohydrates_100g),s:nOr0(n.sugars_100g),f:nOr0(n.fat_100g),un:unitOf(pr.serving_size),uw:sq>0&&sq<500?sq:0};
+  x.role=guessRole(x);prods()[code]=x;save('profile');pslot=slotNow();openProduct(code)
+ }catch(e){closeScan();toast('Pas de réseau ou base indisponible : recopie l\'étiquette');openManual(code)}}
+$('#scan').addEventListener('click',e=>{const b=e.target.closest('[data-scan]');if(!b)return;if(b.dataset.scan==='close')closeScan();else{closeScan();openManual()}});
+document.addEventListener('submit',e=>{const f=e.target;
+ if(f.id==='codeform'){e.preventDefault();onCode($('#code').value)}
+ if(f.id==='mform'){e.preventDefault();const code=$('#mcode').value||'m'+Date.now(),uw=num($('#mu').value);
+  const x={n:$('#mn').value.trim().slice(0,90)||'Mon produit',b:'',qty:'',kcal:nOr0(num($('#mk').value)),p:nOr0(num($('#mp').value)),c:nOr0(num($('#mc').value)),s:nOr0(num($('#ms').value)),f:nOr0(num($('#mf').value)),un:'tranche',uw:uw>0&&uw<500?uw:0};
+  if(!x.kcal&&!x.p){toast('Entre au moins les kcal et les protéines');return}x.role=guessRole(x);prods()[code]=x;save('profile');pslot=slotNow();openProduct(code)}});
+document.addEventListener('change',e=>{const x=pcode&&prods()[pcode];if(!x)return;
+ if(e.target.id==='puw'){const v=num(e.target.value);x.uw=v>0&&v<500?v:0;save('profile');openProduct(pcode)}
+ if(e.target.id==='pun'){x.un=e.target.value;save('profile');openProduct(pcode)}});
+function addProduct(){const x=prods()[pcode],q=portion(x,pslot);if(!q)return;const d=day(sel);d.food.push([x.n+(q.free?'':' · '+fmtU(x,q)),q.kcal,q.p,pslot]);setDay(sel,d);buzz();closeSheet();toast(x.n.slice(0,28)+' ajouté, +'+q.kcal+' kcal',()=>{d.food.pop();setDay(sel,d);render()});render()}
+const myProducts=()=>{const e=Object.entries(prods());return e.length?`<h2>Mes produits <small>${e.length}</small></h2><div class="card"><ul class="list">${e.reverse().map(([c,x])=>{const q=portion(x,'midi')||portion(x,slotNow());return `<li><span class="fi ico" style="background:${GRAD[ROLES[x.role][1]]}">${svgI(ROLES[x.role][1])}</span><span class="n">${esc(x.n)}<small>${esc(ROLES[x.role][0])}${q&&!q.free?' · midi : '+esc(fmtU(x,q)):''}</small></span><button class="add" type="button" data-prod="${esc(c)}" aria-label="Voir ${esc(x.n)}">›</button></li>`}).join('')}</ul></div>`:''};
+const scanHero=()=>`<section class="scanhero"><span class="ico">${svgI('scan')}</span><div><b>Scanner un produit</b><p>Le code-barres du paquet te donne la bonne quantité à manger à chaque repas.</p></div><button type="button" id="scanbtn">Scanner</button></section>`;
 
 /* ---------- vues ---------- */
 function streak(){let n=0,k=dkey();if(!day(k).food.length)k=addD(k,-1);while(day(k).food.length&&totals(day(k))[0]<=S.profile.kcal+150){n++;k=addD(k,-1)}return n}
@@ -436,6 +560,7 @@ function vJour(){const d=day(sel),P=S.profile,[k,p]=totals(d),ph=phase(),isT=sel
 function vRepas(){const f=mealFilter;
  return `<div class="top"><div><h1>Repas</h1><p>Tout se mange froid, sortie de glacière</p></div></div>
  <div class="seg" role="group" aria-label="Moment de la journée"><button type="button" data-filter="" aria-pressed="${!f}">Tous</button>${SLOTS.map(([id,nm])=>`<button type="button" data-filter="${id}" aria-pressed="${f===id}">${nm}</button>`).join('')}</div>
+ ${scanHero()}${myProducts()}
  ${f?'':`<section class="card"><b>Comment chaque repas est construit</b><ul class="mut" style="margin:8px 0 0;padding-left:20px"><li><b>Une protéine</b> qui fait le gros du repas : poulet, dinde, jambon, skyr.</li><li><b>Un seul féculent</b> : pain, wrap ou galettes, jamais deux.</li><li><b>Un fruit ou des légumes à croquer</b> pour les fibres et le sucré.</li><li><b>Une sauce légère</b> si tu veux, comptée.</li></ul><p class="mut" style="margin:8px 0 0">Une journée = 1 repas de chaque moment ≈ 1 500 kcal et 150 g de protéines, avec une centaine de kcal de marge.</p></section>`}
  ${SLOTS.filter(s=>!f||s[0]===f).map(([id,nm,t])=>`<h2>${nm} <small>vers ${t}</small></h2>${MEALS.map((m,i)=>m[0]===id?mealCard(i):'').join('')}`).join('')}
  <h2>Tous les aliments</h2>
@@ -558,7 +683,7 @@ function go(t){tab=t;if(t==='jour')sel=dkey();try{history.replaceState(null,'','
 
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;buzz();if(b.id==='fab'){if(tab!=='jour')go('jour');openSlot(slotNow());return}go(b.dataset.tab)};
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.includes(h)){tab=h;render()}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(R)stopRun();else closeSheet()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#scan').classList.contains('on'))closeScan();else if(R)stopRun();else closeSheet()}});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.closest('nav')||b.closest('#run')||b.id==='tundo')return;
  if(b.dataset.close!==undefined)closeSheet();
  else if(b.dataset.slotOpen)openSlot(b.dataset.slotOpen);
@@ -567,6 +692,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  else if(b.dataset.meal)addMeal(+b.dataset.meal,b.dataset.slot);
  else if(b.dataset.food)addFood(b.dataset.food,b.dataset.slot);
  else if(b.dataset.ex)openEx(b.dataset.ex);
+ else if(b.id==='scanbtn')openScan();
+ else if(b.dataset.prod){pslot=slotNow();openProduct(b.dataset.prod)}
+ else if(b.dataset.role){const x=prods()[pcode];if(x){x.role=b.dataset.role;save('profile');openProduct(pcode)}}
+ else if(b.dataset.pslot){pslot=b.dataset.pslot;openProduct(pcode)}
+ else if(b.id==='padd')addProduct();
+ else if(b.id==='pdel'){const c=pcode,x=prods()[c];delete prods()[c];save('profile');closeSheet();toast('Produit retiré',()=>{prods()[c]=x;save('profile');render()});render()}
  else if(b.dataset.del){const d=day(sel),i=+b.dataset.del,f=d.food.splice(i,1)[0];setDay(sel,d);toast('Retiré : '+f[0],()=>{d.food.splice(i,0,f);setDay(sel,d);render()});render();openSlot(f[3]||slotNow())}
  else if(b.dataset.water){const d=day(sel);d.water=Math.max(0,d.water+ +b.dataset.water);setDay(sel,d);buzz();render()}
  else if(b.dataset.go)go(b.dataset.go);
@@ -588,6 +719,8 @@ $('#app').addEventListener('submit',e=>{e.preventDefault();const f=e.target;
 // Anciennes entrées sans moment de la journée : rangées d'après leur nom.
 Object.values(S.days).forEach(d=>(d.food||[]).forEach(f=>{if(!f[3])f[3]=/^Petit/.test(f[0])?'pdj':/^Midi/.test(f[0])?'midi':/^Collation/.test(f[0])?'col':'soir'}));
 // Vérifs rapides : repas cohérents, journée type sous 1 600 kcal.
+console.assert((()=>{const x={kcal:248,p:7.6,c:44,s:5,f:3,un:'tranche',uw:25};x.role=guessRole(x);const q=portion(x,'midi');return x.role==='fec'&&q.units===4.5&&q.kcal===280})(),'portion pain de mie');
+console.assert((()=>{const x={kcal:110,p:22,c:1,s:1,f:2,un:'tranche',uw:30};x.role=guessRole(x);const q=portion(x,'midi');return x.role==='prot'&&q.p>=30&&q.kcal<=250})(),'portion jambon');
 console.assert(MEALS.every(m=>m[2].every(([id])=>F[id])),'aliment inconnu dans un repas');
 console.assert(SLOTS.every(s=>MEALS.some(m=>m[0]===s[0])),'moment sans repas');
 console.assert(mealSum(MEALS[0][2])[0]+mealSum(MEALS[3][2])[0]+mealSum(MEALS[6][2])[0]+mealSum(MEALS[8][2])[0]<=1600,'journée type > 1600 kcal');
