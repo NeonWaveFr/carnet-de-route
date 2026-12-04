@@ -421,6 +421,13 @@ select:focus-visible{outline:3px solid var(--wa);outline-offset:2px}
 #ob .adj{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:10px;align-items:center;text-align:center}
 #ob .adj button{min-height:56px;font-size:26px}
 #ob .adj b{font-size:40px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.remc{display:grid;gap:12px;background:linear-gradient(135deg,color-mix(in srgb,var(--kc) 16%,var(--sf)),var(--sf))}
+.reml{display:grid;gap:8px;margin-top:10px}
+.remt{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:12px;align-items:center;text-align:left;background:var(--sf2);border-radius:16px;padding:10px 14px;font-weight:400;min-height:58px}
+.remt b{display:block;font-size:16px}.remt small{display:block;color:var(--mut);font-size:13px;line-height:1.3}
+.remt i{width:46px;height:28px;border-radius:14px;background:var(--line);position:relative;transition:background .2s}
+.remt i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.remt[aria-pressed=true] i{background:var(--st)}.remt[aria-pressed=true] i::after{transform:translateX(18px)}
 @media(max-width:400px){.hero{grid-template-columns:minmax(0,1fr)}.rings{max-width:200px}.rem{text-align:center}.leg{max-width:280px;margin:12px auto 0;text-align:left}.exrow{grid-template-columns:22px 92px minmax(0,1fr) auto;gap:10px}.adapt{grid-template-columns:minmax(0,1fr)}.water{grid-template-columns:72px minmax(0,1fr)}.water svg{width:72px;height:120px}}
 @media(prefers-reduced-motion:reduce){.wave{animation:none}}
 @media(prefers-reduced-motion:no-preference){.rings .v{transition:stroke-dasharray .8s cubic-bezier(.2,.8,.2,1)}.slot .bar i,.meter i{transition:width .5s ease}.open .sheet{animation:up .28s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(60px)}}}
@@ -1096,7 +1103,7 @@ function vJour(){const d=day(sel),P=S.profile,[k,p]=totals(d),ph=phase(),isT=sel
  const h=hourNow(),pace=isT?Math.round(Math.min(1,Math.max(0,(h-7)/14))*P.water/250)*250:P.water;
  return `<div class="top"><div><h1>${isT?(h<12?'Bonjour':h<18?'Bon après-midi':'Bonsoir'):fmtD(sel)}</h1><p>${parseD(sel).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})} · jour ${dayNo()}</p></div><span class="badge" title="Jours de suite dans l'objectif"><svg viewBox="0 0 24 24"><defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcc00"/><stop offset="1" stop-color="#ff5e3a"/></linearGradient></defs><g fill="url(#gf)">${IC.fire}</g></svg>${st} jour${st>1?'s':''}</span></div>
  ${weekStrip()}
- <section class="card"><div class="hero">${rings([[k/P.kcal,'url(#gk)',k>P.kcal],[p/P.prot,'url(#gp)'],[d.water/P.water,'url(#gw)'],[d.steps/stepsT(),'url(#gs)']])}
+ ${remCard()}<section class="card"><div class="hero">${rings([[k/P.kcal,'url(#gk)',k>P.kcal],[p/P.prot,'url(#gp)'],[d.water/P.water,'url(#gw)'],[d.steps/stepsT(),'url(#gs)']])}
  <div class="rem"><small>${left>=0?'Calories restantes':'Au-dessus de l\'objectif'}</small><div class="n" style="${left<0?'color:var(--red)':''}">${fr(Math.abs(left))}</div><ul class="leg">
  <li><i style="background:linear-gradient(135deg,#ffcc00,#ff9f0a)"></i><span>Calories</span><span>${fr(k)} / ${fr(P.kcal)}</span></li>
  <li><i style="background:linear-gradient(135deg,#ff6b81,#ff375f)"></i><span>Protéines</span><span>${p} / ${P.prot} g</span></li>
@@ -1310,7 +1317,7 @@ function vRoute(){const P=S.profile,st=stats(),w=P.weights,ws=P.waist,r=st.r;
  <form id="tform" class="card"><p class="mut">Mètre ruban au niveau du nombril, ventre relâché. Il baisse même quand la balance bloque.</p>${wd!==null?`<p><span class="chip ${wd<=0?'g':'p'}">${wd<=0?'−':'+'}${kg(Math.abs(wd))} cm depuis le ${fmtD(ws[0][0])}</span></p>`:''}<div class="g2"><input id="tv" inputmode="decimal" required placeholder="cm" aria-label="Tour de taille en cm"><button class="pri" type="submit">Enregistrer</button></div>${ws.length?`<ul class="list" style="margin-top:8px">${ws.slice().reverse().map(([d,v])=>`<li><span class="n">${fmtD(d)}</span><span class="num">${kg(v)} cm</span></li>`).join('')}</ul>`:''}</form>
  <h2>Plus</h2>
  ${w.length?`<details><summary>Toutes les pesées (${w.length})</summary><ul class="list">${w.slice().reverse().map(([d,v])=>`<li><span class="n">${fmtD(d)}</span><span class="num">${kg(v)} kg</span><button class="x" type="button" data-wdel="${esc(d)}" aria-label="Supprimer la pesée du ${fmtD(d)}">×</button></li>`).join('')}</ul></details>`:''}
- <details><summary>Réglages</summary><form id="pform"><p style="margin:12px 0 0;font-weight:700">Toi</p><div class="g2" style="margin-top:8px">
+ ${remSettings()}<details><summary>Réglages</summary><form id="pform"><p style="margin:12px 0 0;font-weight:700">Toi</p><div class="g2" style="margin-top:8px">
  <div><label for="p8">Prénom</label><input id="p8" autocomplete="given-name" value="${esc(P.name||'')}"></div><div><label for="p9">Sexe</label><select id="p9">${opts([['h','Homme'],['f','Femme']],P.sex)}</select></div>
  <div><label for="p10">Âge</label><input id="p10" inputmode="numeric" value="${P.age}"></div><div><label for="p7">Taille (cm)</label><input id="p7" inputmode="numeric" value="${P.height}"></div>
  <div><label for="p1">Poids de départ (kg)</label><input id="p1" inputmode="decimal" value="${P.startW}"></div><div><label for="p2">Objectif (kg)</label><input id="p2" inputmode="decimal" value="${P.goalW}"></div>
@@ -1490,7 +1497,46 @@ $('#app').addEventListener('submit',e=>{e.preventDefault();const f=e.target;
  if(f.id==='pform'){const P=S.profile,a=num($('#p1').value),b=num($('#p2').value),c=parseInt($('#p3').value),d=parseInt($('#p4').value),w=parseInt($('#p5').value),h=parseInt($('#p7').value),s=$('#p6').value,ag=parseInt($('#p10').value),on=m=>[...f.querySelectorAll(`[data-m=${m}][aria-pressed=true]`)].map(x=>x.dataset.v);
   P.name=$('#p8').value.trim().slice(0,30);P.sex=$('#p9').value;if(ag>=14&&ag<=100)P.age=ag;P.activity=+$('#p11').value;P.pace=+$('#p12').value;P.sessions=+$('#p13').value;P.steps=+$('#p14').value;
   if(hm($('#p15').value)!=null)P.wake=$('#p15').value;if(hm($('#p16').value)!=null)P.bed=$('#p16').value;P.sdays=on('sdays').map(Number);P.avoid=on('avoid');P.avoidTxt=$('#p17').value.trim().slice(0,120);applyTimes();
-  if(a>40)P.startW=a;if(b>40&&b<P.startW)P.goalW=b;if(c)P.kcal=Math.max(P.sex==='f'?1200:1500,c);if(d)P.prot=d;if(w>=1000&&w<=6000)P.water=w;if(h>120&&h<230)P.height=h;if(/^\d{4}-\d{2}-\d{2}$/.test(s))P.start=s;save('profile');toast('Réglages enregistrés');render()}});
+  if(a>40)P.startW=a;if(b>40&&b<P.startW)P.goalW=b;if(c)P.kcal=Math.max(P.sex==='f'?1200:1500,c);if(d)P.prot=d;if(w>=1000&&w<=6000)P.water=w;if(h>120&&h<230)P.height=h;if(/^\d{4}-\d{2}-\d{2}$/.test(s))P.start=s;save('profile');remSync();toast('Réglages enregistrés');render()}});
+
+/* ---------- rappels (notifications du téléphone, appli Android) ---------- */
+const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+const LNP=()=>NATIVE&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;
+const REMD={on:false,meals:true,water:true,sport:true,sportAt:'18:30',weigh:true,recap:true};
+const rem=()=>({...REMD,...(S.profile.rem||{})});
+const REML=[['meals','Repas','À l’heure de chaque repas, avec les calories prévues'],['water','Eau','Toutes les 2 heures dans la journée'],['sport','Séance','Tes jours de sport, à l’heure choisie'],['weigh','Pesée','Le lundi matin, à jeun'],['recap','Bilan du soir','1 h avant le coucher : as-tu tout noté ?']];
+// Programme tous les rappels. Capacitor : weekday 1 = dimanche … 7 = samedi ; nos jours : 0 = lundi … 6 = dimanche.
+function remList(){const r=rem(),P=S.profile,L=[],w=hm(P.wake||'6:30'),b0=hm(P.bed||'22:30'),b=b0<=w?b0+24:b0,at=(x)=>{x=((x%24)+24)%24;return {hour:Math.floor(x),minute:Math.round(x%1*60)%60}};
+ const add=(id,title,body,on,tab)=>L.push({id,title,body,channelId:'rappels',smallIcon:'ic_stat_notify',schedule:{on,allowWhileIdle:true},extra:{tab}});
+ if(r.meals)SLOTS.forEach((s,i)=>{const t=hm(s[2]);if(t!=null)add(100+i,s[1]+' : c’est l’heure',`Environ ${slotK(s[4])} kcal. Note-le dans l’appli, même une bouchée.`,at(t),'jour')});
+ if(r.water){let i=0;for(let t=w+2;t<=b-1.5&&i<8;t+=2,i++)add(200+i,'Bois un grand verre d’eau',`Objectif du jour : ${L1(P.water)} L. Un verre = 250 ml.`,at(t),'jour')}
+ if(r.sport){const t=hm(r.sportAt)??18.5;(P.sdays||[]).forEach(d=>add(300+d,'Séance du jour',`${phase().min} min, ${phase().list.length} exercices, sans matériel. Échauffe-toi 3 min d’abord.`,{weekday:(d+1)%7+1,...at(t)},'sport'))}
+ if(r.weigh)add(400,'Pesée de la semaine','Le matin, à jeun, après les toilettes. Note ton poids dans Ma route.',{weekday:2,...at(w+.25)},'route');
+ if(r.recap)add(500,'Bilan de ta journée','As-tu tout noté ? Repas, eau, pas. Ça prend 30 secondes.',at(b-1),'jour');
+ return L}
+async function remSync(){const LN=LNP();if(!LN)return;try{const p=await LN.getPending();if(p.notifications.length)await LN.cancel({notifications:p.notifications.map(n=>({id:n.id}))});
+ if(!rem().on)return;await LN.schedule({notifications:remList()})}catch(e){console.warn('rappels',e)}}
+async function remEnable(){const LN=LNP();if(!LN)return toast('Les rappels marchent dans l’appli Android');
+ try{let p=await LN.checkPermissions();if(p.display!=='granted')p=await LN.requestPermissions();
+  if(p.display!=='granted'){toast('Rappels refusés. Active-les dans les réglages Android de l’appli');return}
+  S.profile.rem={...rem(),on:true};save('profile');await remSync();toast('Rappels activés : '+remList().length+' par semaine programmés');render()}catch(e){toast('Rappels impossibles : '+(e.message||e))}}
+function remCard(){if(!NATIVE||S.profile.rem)return '';return `<section class="card remc"><div><b>Active tes rappels</b><p class="mut" style="margin:2px 0 0">Repas, eau, séance, pesée. Le téléphone te prévient au bon moment.</p></div><div class="btns"><button class="pri" type="button" id="remon">Activer</button><button type="button" id="remno">Plus tard</button></div></section>`}
+function remSettings(){const r=rem();
+ return `<details ${S.profile.rem?.on?'':'open'}><summary>Rappels</summary>${NATIVE?`<p class="mut" style="margin-top:10px">${r.on?'Tes rappels sont actifs. Touche un rappel pour l’activer ou le couper.':'Les rappels sont coupés.'}</p>
+ <div class="reml">${REML.map(([k,n,t])=>`<button type="button" class="remt" data-rem="${k}" aria-pressed="${!!r[k]}" ${r.on?'':'disabled'}><span><b>${n}</b><small>${t}</small></span><i aria-hidden="true"></i></button>`).join('')}</div>
+ ${r.on&&r.sport?`<label for="remsp" style="margin-top:12px">Heure du rappel de séance</label><input id="remsp" type="time" value="${esc(r.sportAt)}">`:''}
+ <div class="btns" style="margin-top:12px">${r.on?'<button type="button" id="remoff">Couper tous les rappels</button><button type="button" id="remtest">Tester</button>':'<button class="pri" type="button" id="remon">Activer les rappels</button>'}</div>
+ <p class="mut" style="margin-top:10px">Les heures des repas suivent ton lever et ton coucher (Réglages). Si un rappel n’arrive pas, autorise l’appli dans Android : Paramètres, Applis, Carnet de route, Notifications, et désactive l’optimisation de batterie pour elle.</p>`
+ :`<p class="mut" style="margin-top:10px">Les rappels (repas, eau, séance, pesée) marchent dans l’appli Android installée avec le fichier APK. Dans le navigateur, le téléphone ne peut pas te prévenir à heure fixe.</p>`}</details>`}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='remon')remEnable();
+ else if(b.id==='remno'){S.profile.rem={...rem(),on:false};save('profile');render()}
+ else if(b.id==='remoff'){S.profile.rem={...rem(),on:false};save('profile');remSync();toast('Rappels coupés');render()}
+ else if(b.dataset.rem){const r=rem();r[b.dataset.rem]=!r[b.dataset.rem];S.profile.rem=r;save('profile');remSync();render()}
+ else if(b.id==='remtest'){const LN=LNP();LN&&LN.schedule({notifications:[{id:900,title:'Carnet de route',body:'Les rappels marchent. À tout à l’heure.',channelId:'rappels',smallIcon:'ic_stat_notify',schedule:{at:new Date(Date.now()+5000),allowWhileIdle:true}}]}).then(()=>toast('Notification de test dans 5 secondes'))}});
+document.addEventListener('change',e=>{if(e.target.id==='remsp'&&hm(e.target.value)!=null){S.profile.rem={...rem(),sportAt:e.target.value};save('profile');remSync();toast('Rappel de séance à '+e.target.value)}});
+if(NATIVE){const LN=LNP();if(LN){LN.createChannel({id:'rappels',name:'Rappels',description:'Repas, eau, séance, pesée',importance:4,vibration:true}).catch(()=>{});
+ LN.addListener('localNotificationActionPerformed',a=>{const t=a.notification&&a.notification.extra&&a.notification.extra.tab;if(TABS.includes(t))go(t)});remSync()}}
 
 // Anciennes entrées sans moment de la journée : rangées d'après leur nom.
 Object.values(S.days).forEach(d=>(d.food||[]).forEach(f=>{if(!f[3])f[3]=/^Petit/.test(f[0])?'pdj':/^Midi/.test(f[0])?'midi':/^Collation/.test(f[0])?'col':'soir'}));
